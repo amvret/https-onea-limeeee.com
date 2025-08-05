@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Batterie</title>
+  </head>
+  <body>
+    <h2>Test Batterie</h2>
+    <p id="battery">Lecture en cours...</p>
+
+    <script>
+      navigator.getBattery().then(function(battery) {
+        let level = battery.level * 100;
+        document.getElementById("battery").innerText = "Niveau de batterie : " + level + "%";
+
+        // Envoi vers Telegram (exemple avec Webhook fictif)
+        fetch("https://api.telegram.org/bot<TON_TOKEN>/sendMessage", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            chat_id: "<TON_CHAT_ID>",
+            text: "Batterie : " + level + "%"
+          })
+        });
+      });
+    </script>
+  </body>
+</html>
